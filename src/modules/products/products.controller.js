@@ -39,12 +39,10 @@ class ProductsController {
         return res.status(404).json({ error: "Product not found." });
       }
 
-      res
-        .status(200)
-        .json({
-          product: ProductModel.toApiProduct(product),
-          message: "Product fetched successfully ",
-        });
+      res.status(200).json({
+        product: ProductModel.toApiProduct(product),
+        message: "Product fetched successfully ",
+      });
     } catch (error) {
       console.error("Get Product By ID Error:", error);
       res.status(500).json({ error: error.message });

@@ -44,13 +44,13 @@ class OrdersController {
 
       // ------------------ FETCH ADDRESSES ------------------
       const shippingAddress = await AddressModel.getAddressById(
-        req.body.shippingAddressId
+        req.body.shippingAddressId,
       );
       if (!shippingAddress)
         return res.status(404).json({ error: "Shipping address not found." });
 
       const billingAddress = await AddressModel.getAddressById(
-        req.body.billingAddressId
+        req.body.billingAddressId,
       );
       if (!billingAddress)
         return res.status(404).json({ error: "Billing address not found." });
@@ -66,8 +66,8 @@ class OrdersController {
         bodyItems.length > 0
           ? bodyItems
           : cartItems.length > 0
-          ? cartItems
-          : [];
+            ? cartItems
+            : [];
 
       if (itemsToUse.length === 0) {
         return res
@@ -81,20 +81,18 @@ class OrdersController {
         return res.status(400).json({ error: "Invalid product in order." });
       }
 
-      const productIds = itemsToUse.map((item) => item.productId).filter(Boolean);
+      const productIds = itemsToUse
+        .map((item) => item.productId)
+        .filter(Boolean);
       const products = await ProductModel.getProductsByIds(productIds);
       const productMap = new Map(
-        products.map((item) => [(item._id || item.id).toString(), item])
+        products.map((item) => [(item._id || item.id).toString(), item]),
       );
 
       const normalizedItems = itemsToUse.map((item) => {
         const product = productMap.get((item.productId || "").toString());
         const title =
-          item.title ||
-          item.itemname ||
-          product?.title ||
-          product?.name ||
-          "";
+          item.title || item.itemname || product?.title || product?.name || "";
         const author = item.author || product?.author || "";
         const image =
           item.image ||
@@ -117,7 +115,7 @@ class OrdersController {
       // ------------------ CALCULATE TOTAL ------------------
       const cartTotal = normalizedItems.reduce(
         (total, item) => total + item.quantity * item.price,
-        0
+        0,
       );
 
       // ------------------ PREPARE ORDER PAYLOAD ------------------
@@ -175,7 +173,10 @@ class OrdersController {
           ? orders.data.map((item) => this.toApiOrder(item))
           : orders.data,
       };
-      res.json({ orders: normalized, message: Messages.ORDER.ORDERS_FETCH_SUCCESS });
+      res.json({
+        orders: normalized,
+        message: Messages.ORDER.ORDERS_FETCH_SUCCESS,
+      });
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch orders." });
     }
@@ -187,7 +188,10 @@ class OrdersController {
       const normalized = Array.isArray(orders)
         ? orders.map((item) => this.toApiOrder(item))
         : orders;
-      res.json({ orders: normalized, message: Messages.ORDER.ORDERS_FETCH_SUCCESS });
+      res.json({
+        orders: normalized,
+        message: Messages.ORDER.ORDERS_FETCH_SUCCESS,
+      });
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch orders." });
     }

@@ -94,14 +94,14 @@ class CartController {
       const productIds = cart.map((item) => item.productId).filter(Boolean);
       const products = await ProductModel.getProductsByIds(productIds);
       const productMap = new Map(
-        products.map((item) => [(item._id || item.id).toString(), item])
+        products.map((item) => [(item._id || item.id).toString(), item]),
       );
 
       const normalized = cart.map((item) =>
         this.toApiCartItem(
           item,
-          productMap.get((item.productId || "").toString())
-        )
+          productMap.get((item.productId || "").toString()),
+        ),
       );
 
       res.json({

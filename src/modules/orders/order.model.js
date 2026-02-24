@@ -38,7 +38,7 @@ class OrderModel {
           quantity: { type: Number, min: 1, default: 1 },
           price: { type: Number, required: true },
         },
-        { _id: false }
+        { _id: false },
       );
 
       const orderSchema = new mongoose.Schema(
@@ -76,7 +76,7 @@ class OrderModel {
             default: OrderStatus.PENDING,
           },
         },
-        { timestamps: true }
+        { timestamps: true },
       );
 
       OrderM = mongoose.models.Order || mongoose.model("Order", orderSchema);
@@ -122,7 +122,7 @@ class OrderModel {
       .where({ userId })
       .andWhereRaw(
         "EXISTS (SELECT 1 FROM order_items oi WHERE oi.order_id = orders.id AND oi.product_id = ?)",
-        [productId]
+        [productId],
       )
       .limit(1);
 
@@ -166,7 +166,7 @@ class OrderModel {
 =========================== */
   static async getOrdersByUserId(
     userId,
-    { page = 1, limit = 10, sortBy = "createdAt", sortOrder = "desc" } = {}
+    { page = 1, limit = 10, sortBy = "createdAt", sortOrder = "desc" } = {},
   ) {
     page = Number(page);
     limit = Math.min(Number(limit), 100);

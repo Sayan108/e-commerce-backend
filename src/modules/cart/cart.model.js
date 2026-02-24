@@ -33,7 +33,7 @@ class CartModel {
           },
           price: { type: Number, required: true },
         },
-        { timestamps: true }
+        { timestamps: true },
       );
 
       CartM = mongoose.models.Cart || mongoose.model("Cart", schema);
@@ -109,7 +109,7 @@ class CartModel {
           "thumbnail",
           "itemname",
           "quantity",
-          "price"
+          "price",
         )
         .first();
     }
@@ -146,7 +146,7 @@ class CartModel {
         "thumbnail",
         "itemname",
         "quantity",
-        "price"
+        "price",
       );
   }
 
@@ -171,7 +171,7 @@ class CartModel {
         "thumbnail",
         "itemname",
         "quantity",
-        "price"
+        "price",
       )
       .first();
   }

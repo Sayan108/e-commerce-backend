@@ -56,14 +56,12 @@ class UserController {
       }
       const updatedUser = await UserModel.updateUser(
         req.body.id,
-        req.body.changes
+        req.body.changes,
       );
-      res
-        .status(200)
-        .json({
-          updatedUser: UserModel.toApiUser(updatedUser),
-          message: Messages.USER.PROFILE_UPDATE_SUCCESS,
-        });
+      res.status(200).json({
+        updatedUser: UserModel.toApiUser(updatedUser),
+        message: Messages.USER.PROFILE_UPDATE_SUCCESS,
+      });
     } catch (error) {
       res.status(500).json({ error });
     }
@@ -77,12 +75,10 @@ class UserController {
           .json({ message: "Cannot update user password from here" });
       }
       const updateSelf = await UserModel.updateUser(req.user.id, req.body);
-      res
-        .status(200)
-        .json({
-          updateSelf: UserModel.toApiUser(updateSelf),
-          message: Messages.USER.PROFILE_UPDATE_SUCCESS,
-        });
+      res.status(200).json({
+        updateSelf: UserModel.toApiUser(updateSelf),
+        message: Messages.USER.PROFILE_UPDATE_SUCCESS,
+      });
     } catch (error) {
       res.status(500).json({ error });
     }

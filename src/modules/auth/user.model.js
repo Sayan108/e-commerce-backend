@@ -39,7 +39,7 @@ class UserModel {
           cartItemCount: { type: Number, default: 0 },
           profilePicture: { type: String },
         },
-        { timestamps: true }
+        { timestamps: true },
       );
 
       UserM = mongoose.models.User || mongoose.model("User", userSchema);
@@ -199,7 +199,7 @@ class UserModel {
           "phone",
           "cartItemCount",
           "profilePicture",
-          "createdAt"
+          "createdAt",
         ),
       query.clone().count("* as count").first(),
     ]);

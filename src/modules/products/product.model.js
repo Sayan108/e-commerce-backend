@@ -31,7 +31,7 @@ class ProductModel {
 
           isNewArrival: { type: Boolean, default: false },
         },
-        { timestamps: true }
+        { timestamps: true },
       );
       ProductM = mongoose.models.Product || mongoose.model("Product", s);
     } else {
@@ -219,7 +219,7 @@ class ProductModel {
     if (cfg.db.type === dbs.MONGODB) {
       return ProductM.findById(productId)
         .select(
-          "_id name title author category description features price originalPrice image imageurl rating reviewCount stock"
+          "_id name title author category description features price originalPrice image imageurl rating reviewCount stock",
         )
         .lean();
     }
@@ -240,7 +240,7 @@ class ProductModel {
         "rating",
         "reviewCount",
         "stock",
-        "features"
+        "features",
       )
       .first();
   }
@@ -280,7 +280,9 @@ class ProductModel {
       return ProductM.find({ isNewArrival: true })
         .sort({ createdAt: -1 })
         .limit(limit)
-        .select("_id name title author category price originalPrice image imageurl rating stock")
+        .select(
+          "_id name title author category price originalPrice image imageurl rating stock",
+        )
         .lean();
     }
 
@@ -301,7 +303,7 @@ class ProductModel {
         "imageurl",
         "rating",
         "reviewCount",
-        "stock"
+        "stock",
       );
   }
 
@@ -311,7 +313,7 @@ class ProductModel {
     if (cfg.db.type === dbs.MONGODB) {
       return ProductM.find({ _id: { $in: productIds } })
         .select(
-          "_id name title author category description price image imageurl rating stock"
+          "_id name title author category description price image imageurl rating stock",
         )
         .lean();
     }
@@ -329,7 +331,7 @@ class ProductModel {
         "image",
         "imageurl",
         "rating",
-        "stock"
+        "stock",
       );
   }
 
