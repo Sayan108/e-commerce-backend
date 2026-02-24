@@ -11,9 +11,12 @@ class ProductModel {
       const s = new mongoose.Schema(
         {
           name: String,
+          title: String,
+          author: String,
           description: String,
           price: Number,
           originalPrice: Number,
+          category: String,
           categoryId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "Category",
@@ -21,6 +24,7 @@ class ProductModel {
           },
           features: [{ type: String }],
           stock: Number,
+          image: String,
           imageurl: String,
           rating: Number,
           reviewCount: Number,
@@ -110,15 +114,7 @@ class ProductModel {
       ]);
 
       return {
-        data: data.map((item) => {
-          return {
-            _id: item._id,
-            name: item.name,
-            price: item.price,
-            originalPrice: item.originalPrice,
-            imageurl: item.imageurl,
-          };
-        }),
+        data: data.map((item) => this.toApiProduct(item)),
         pagination: {
           total,
           page,
@@ -166,7 +162,7 @@ class ProductModel {
     const total = Number(countResult.count);
 
     return {
-      data,
+      data: data.map((item) => this.toApiProduct(item)),
       pagination: {
         total,
         page,
@@ -223,7 +219,7 @@ class ProductModel {
     if (cfg.db.type === dbs.MONGODB) {
       return ProductM.findById(productId)
         .select(
-          "_id name description features price originalPrice imageurl rating reviewCount stock"
+          "_id name title author category description features price originalPrice image imageurl rating reviewCount stock"
         )
         .lean();
     }
@@ -233,9 +229,13 @@ class ProductModel {
       .select(
         "id as _id",
         "name",
+        "title",
+        "author",
+        "category",
         "description",
         "price",
         "originalPrice",
+        "image",
         "imageurl",
         "rating",
         "reviewCount",
@@ -280,7 +280,7 @@ class ProductModel {
       return ProductM.find({ isNewArrival: true })
         .sort({ createdAt: -1 })
         .limit(limit)
-        .select("_id name price originalPrice imageurl")
+        .select("_id name title author category price originalPrice image imageurl rating stock")
         .lean();
     }
 
@@ -292,12 +292,68 @@ class ProductModel {
       .select(
         "id as _id",
         "name",
+        "title",
+        "author",
+        "category",
         "price",
         "originalPrice",
+        "image",
         "imageurl",
         "rating",
-        "reviewCount"
+        "reviewCount",
+        "stock"
       );
+  }
+
+  static async getProductsByIds(productIds) {
+    if (!Array.isArray(productIds) || productIds.length === 0) return [];
+
+    if (cfg.db.type === dbs.MONGODB) {
+      return ProductM.find({ _id: { $in: productIds } })
+        .select(
+          "_id name title author category description price image imageurl rating stock"
+        )
+        .lean();
+    }
+
+    return knex("products")
+      .whereIn("id", productIds)
+      .select(
+        "id as _id",
+        "name",
+        "title",
+        "author",
+        "category",
+        "description",
+        "price",
+        "image",
+        "imageurl",
+        "rating",
+        "stock"
+      );
+  }
+
+  static toApiProduct(item) {
+    if (!item) return null;
+    const id = (item._id || item.id || "").toString();
+    const name = item.name || item.title || "";
+    const title = item.title || item.name || "";
+    const author = item.author || "";
+    const category = item.category || (item.categoryId || "").toString();
+    const image = item.image || item.imageurl || "";
+    const rating = typeof item.rating === "number" ? item.rating : 0;
+    return {
+      id,
+      name,
+      title,
+      author,
+      description: item.description || "",
+      price: Number(item.price || 0),
+      category,
+      stock: Number(item.stock || 0),
+      image,
+      rating,
+    };
   }
 }
 

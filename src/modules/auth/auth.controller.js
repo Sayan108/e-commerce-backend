@@ -9,6 +9,9 @@ import { Roles } from "../../config/index.js";
 class AuthController {
   async register(req, res) {
     const { email, password, role } = req.body;
+    const name =
+      req.body.name ||
+      [req.body.firstName, req.body.lastName].filter(Boolean).join(" ");
     if (role && role !== Roles.CUSTOMER) {
       return res.status(403).json({ error: Messages.AUTH.INVALID_ROLE });
     }
@@ -26,12 +29,18 @@ class AuthController {
         email,
         password,
         role: Roles.CUSTOMER,
+        name,
+        phone: req.body.phone,
+        avatar: req.body.avatar,
+        level: req.body.level,
+        points: req.body.points,
+        nextLevel: req.body.nextLevel,
       });
       const token = AuthMiddleware.signToken(user);
       const resp = await UserModel.updateUser(user._id, { token: [token] });
 
       res.json({
-        user: { email, role: user.role, _id: user._id },
+        user: UserModel.toApiUser(resp || user),
         token,
         message: Messages.AUTH.REGISTER_SUCCESS,
       });
@@ -68,13 +77,7 @@ class AuthController {
 
       await UserModel.updateUser(user._id, { token: user.token });
       res.json({
-        user: {
-          name: user.name,
-          email,
-          phone: user.phone,
-          role: user.role,
-          _id: user._id,
-        },
+        user: UserModel.toApiUser(user),
         token,
         message: Messages.AUTH.LOGIN_SUCCESS,
       });

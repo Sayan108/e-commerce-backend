@@ -8,6 +8,34 @@ import Utils from "../../utils/index..js";
 import CartModel from "../cart/cart.model.js";
 
 class OrdersController {
+  toApiOrder(order) {
+    if (!order) return null;
+    const date = order.createdAt ? new Date(order.createdAt).toISOString() : "";
+    const items = Array.isArray(order.items)
+      ? order.items.map((item) => {
+          const title = item.title || item.itemname || "";
+          const author = item.author || "";
+          const image = item.image || item.thumbnail || "";
+          return {
+            id: (item.productId || item._id || item.id || "").toString(),
+            title,
+            author,
+            image,
+            price: Number(item.price || 0),
+            quantity: Number(item.quantity || 0),
+          };
+        })
+      : [];
+
+    return {
+      id: (order._id || order.id || "").toString(),
+      items,
+      total: Number(order.total || 0),
+      date,
+      status: order.status || "",
+    };
+  }
+
   async createOrder(req, res) {
     try {
       const userId = req.user.id;
@@ -53,8 +81,41 @@ class OrdersController {
         return res.status(400).json({ error: "Invalid product in order." });
       }
 
+      const productIds = itemsToUse.map((item) => item.productId).filter(Boolean);
+      const products = await ProductModel.getProductsByIds(productIds);
+      const productMap = new Map(
+        products.map((item) => [(item._id || item.id).toString(), item])
+      );
+
+      const normalizedItems = itemsToUse.map((item) => {
+        const product = productMap.get((item.productId || "").toString());
+        const title =
+          item.title ||
+          item.itemname ||
+          product?.title ||
+          product?.name ||
+          "";
+        const author = item.author || product?.author || "";
+        const image =
+          item.image ||
+          item.thumbnail ||
+          product?.image ||
+          product?.imageurl ||
+          "";
+        return {
+          productId: item.productId,
+          title,
+          author,
+          image,
+          itemname: item.itemname || title,
+          thumbnail: item.thumbnail || image,
+          quantity: item.quantity,
+          price: item.price ?? product?.price ?? 0,
+        };
+      });
+
       // ------------------ CALCULATE TOTAL ------------------
-      const cartTotal = itemsToUse.reduce(
+      const cartTotal = normalizedItems.reduce(
         (total, item) => total + item.quantity * item.price,
         0
       );
@@ -62,7 +123,7 @@ class OrdersController {
       // ------------------ PREPARE ORDER PAYLOAD ------------------
       const payload = {
         userId,
-        items: itemsToUse,
+        items: normalizedItems,
         total: cartTotal,
         shippingAddressId: req.body.shippingAddressId,
         billingAddressId: req.body.billingAddressId,
@@ -82,7 +143,7 @@ class OrdersController {
       }
 
       return res.json({
-        order,
+        order: this.toApiOrder(order),
         message: Messages.ORDER.ORDER_PLACED,
       });
     } catch (error) {
@@ -108,7 +169,13 @@ class OrdersController {
         sortBy,
         sortOrder,
       });
-      res.json({ orders, message: Messages.ORDER.ORDERS_FETCH_SUCCESS });
+      const normalized = {
+        ...orders,
+        data: Array.isArray(orders.data)
+          ? orders.data.map((item) => this.toApiOrder(item))
+          : orders.data,
+      };
+      res.json({ orders: normalized, message: Messages.ORDER.ORDERS_FETCH_SUCCESS });
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch orders." });
     }
@@ -117,7 +184,10 @@ class OrdersController {
   async getAllOrders(req, res) {
     try {
       const orders = await OrderModel.getAllOrders();
-      res.json({ orders, message: Messages.ORDER.ORDERS_FETCH_SUCCESS });
+      const normalized = Array.isArray(orders)
+        ? orders.map((item) => this.toApiOrder(item))
+        : orders;
+      res.json({ orders: normalized, message: Messages.ORDER.ORDERS_FETCH_SUCCESS });
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch orders." });
     }
@@ -141,7 +211,10 @@ class OrdersController {
         return res.status(404).json({ error: "Order not found." });
       }
       const updated = await OrderModel.updateOrderStatus(id, status);
-      res.json({ updated, message: Messages.ORDER.ORDER_STATUS_UPDATED });
+      res.json({
+        updated: this.toApiOrder(updated),
+        message: Messages.ORDER.ORDER_STATUS_UPDATED,
+      });
     } catch (error) {
       res.status(500).json({ error: "Failed to update order status." });
     }
@@ -164,7 +237,10 @@ class OrdersController {
         return res.status(404).json({ error: "Order not found." });
       }
       const updated = await OrderModel.updateOrderDetails(id, req.body);
-      res.json({ updated, message: Messages.ORDER.ORDER_DETAILS_UPDATED });
+      res.json({
+        updated: this.toApiOrder(updated),
+        message: Messages.ORDER.ORDER_DETAILS_UPDATED,
+      });
     } catch (error) {
       res.status(500).json({ error: "Failed to update order details." });
     }

@@ -6,7 +6,7 @@ class ProductsController {
   async createProducts(req, res) {
     try {
       const product = await ProductModel.createProduct(req.body);
-      res.status(201).json(product);
+      res.status(201).json(ProductModel.toApiProduct(product));
     } catch (error) {
       console.error("Create Product Error:", error);
       res.status(500).json({ error: error.message });
@@ -41,7 +41,10 @@ class ProductsController {
 
       res
         .status(200)
-        .json({ product, message: "Product fetched successfully " });
+        .json({
+          product: ProductModel.toApiProduct(product),
+          message: "Product fetched successfully ",
+        });
     } catch (error) {
       console.error("Get Product By ID Error:", error);
       res.status(500).json({ error: error.message });
@@ -64,7 +67,7 @@ class ProductsController {
       }
 
       const updatedProduct = await ProductModel.updateProduct(id, req.body);
-      res.status(200).json(updatedProduct);
+      res.status(200).json(ProductModel.toApiProduct(updatedProduct));
     } catch (error) {
       console.error("Update Product Error:", error);
       res.status(500).json({ error: error.message });
@@ -105,8 +108,12 @@ class ProductsController {
 
       const inserted = await ProductModel.bulkInsertProducts(products);
 
+      const normalized = Array.isArray(inserted)
+        ? inserted.map((item) => ProductModel.toApiProduct(item))
+        : inserted;
+
       res.status(201).json({
-        inserted,
+        inserted: normalized,
         message: "Products inserted successfully.",
       });
     } catch (error) {
@@ -164,7 +171,7 @@ class ProductsController {
     try {
       const newarrivals = await ProductModel.listNewProducts({ limit: 8 });
       res.status(200).json({
-        data: newarrivals,
+        data: newarrivals.map((item) => ProductModel.toApiProduct(item)),
         pagination: {
           total: 10,
           page: 1,

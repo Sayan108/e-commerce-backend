@@ -1,0 +1,1519 @@
+{
+  "info": {
+    "name": "E-Commerce API",
+    "description": "Complete API collection for E-Commerce Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\",\n  \"avatar\": \"https://example.com/avatar.png\",\n  \"level\": \"Bronze\",\n  \"points\": 0,\n  \"nextLevel\": 100,\n  \"phone\": \"1234567890\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "register"]
+            }
+          },
+          "response": [
+            {
+              "name": "Register Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/register",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "auth", "register"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"user\": {\n    \"id\": \"{{user_id}}\",\n    \"name\": \"John Doe\",\n    \"email\": \"user@example.com\",\n    \"avatar\": \"https://example.com/avatar.png\",\n    \"level\": \"Bronze\",\n    \"points\": 0,\n    \"nextLevel\": 100,\n    \"joinedDate\": \"2026-02-25T10:00:00.000Z\",\n    \"phone\": \"1234567890\"\n  },\n  \"token\": \"{{token}}\",\n  \"message\": \"User registered successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          },
+          "response": [
+            {
+              "name": "Login Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/login",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "auth", "login"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"user\": {\n    \"id\": \"{{user_id}}\",\n    \"name\": \"John Doe\",\n    \"email\": \"user@example.com\",\n    \"avatar\": \"https://example.com/avatar.png\",\n    \"level\": \"Bronze\",\n    \"points\": 0,\n    \"nextLevel\": 100,\n    \"joinedDate\": \"2026-02-25T10:00:00.000Z\",\n    \"phone\": \"1234567890\"\n  },\n  \"token\": \"{{token}}\",\n  \"message\": \"Login successful\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "logout"]
+            }
+          }
+        },
+        {
+          "name": "Create Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin123\",\n  \"firstName\": \"Admin\",\n  \"lastName\": \"User\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/create-admin",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "create-admin"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", ""]
+            }
+          }
+        },
+        {
+          "name": "Get My Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "me"]
+            }
+          },
+          "response": [
+            {
+              "name": "Get My Details",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/users/me",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "users", "me"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"user\": {\n    \"id\": \"{{user_id}}\",\n    \"name\": \"John Doe\",\n    \"email\": \"user@example.com\",\n    \"avatar\": \"https://example.com/avatar.png\",\n    \"level\": \"Bronze\",\n    \"points\": 0,\n    \"nextLevel\": 100,\n    \"joinedDate\": \"2026-02-25T10:00:00.000Z\",\n    \"phone\": \"1234567890\"\n  },\n  \"message\": \"Profile fetched successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get User Details By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/userdetails/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "userdetails", "{{user_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{user_id}}\",\n  \"changes\": {\n    \"name\": \"Updated Name\",\n    \"avatar\": \"https://example.com/new-avatar.png\",\n    \"level\": \"Silver\",\n    \"points\": 250,\n    \"nextLevel\": 500,\n    \"phone\": \"5551234567\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", ""]
+            }
+          }
+        },
+        {
+          "name": "Update My Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"avatar\": \"https://example.com/new-avatar.png\",\n  \"level\": \"Silver\",\n  \"points\": 250,\n  \"nextLevel\": 500,\n  \"phone\": \"5551234567\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/users/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "users", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"The Wanderer\",\n  \"title\": \"The Wanderer\",\n  \"author\": \"S. Harper\",\n  \"description\": \"A modern adventure novel\",\n  \"price\": 19.99,\n  \"category\": \"Fiction\",\n  \"categoryId\": \"{{category_id}}\",\n  \"stock\": 100,\n  \"image\": \"https://example.com/book.jpg\",\n  \"rating\": 4.6\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", ""]
+            }
+          },
+          "response": [
+            {
+              "name": "Create Product",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"The Wanderer\",\n  \"title\": \"The Wanderer\",\n  \"author\": \"S. Harper\",\n  \"price\": 19.99,\n  \"category\": \"Fiction\",\n  \"stock\": 100,\n  \"image\": \"https://example.com/book.jpg\",\n  \"rating\": 4.6\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/products/",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "products", ""]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"{{product_id}}\",\n  \"name\": \"The Wanderer\",\n  \"title\": \"The Wanderer\",\n  \"author\": \"S. Harper\",\n  \"description\": \"A modern adventure novel\",\n  \"price\": 19.99,\n  \"category\": \"Fiction\",\n  \"stock\": 100,\n  \"image\": \"https://example.com/book.jpg\",\n  \"rating\": 4.6\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", ""]
+            }
+          },
+          "response": [
+            {
+              "name": "Get All Products",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products/",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "products", ""]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"data\": [\n      {\n        \"id\": \"{{product_id}}\",\n        \"name\": \"The Wanderer\",\n        \"title\": \"The Wanderer\",\n        \"author\": \"S. Harper\",\n        \"description\": \"A modern adventure novel\",\n        \"price\": 19.99,\n        \"category\": \"Fiction\",\n        \"stock\": 100,\n        \"image\": \"https://example.com/book.jpg\",\n        \"rating\": 4.6\n      }\n    ],\n    \"pagination\": {\n      \"total\": 1,\n      \"page\": 1,\n      \"limit\": 10,\n      \"totalPages\": 1\n    }\n  },\n  \"message\": \"Products fetched successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get New Arrivals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products/newarrival",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "newarrival"]
+            }
+          }
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/products/{{product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "{{product_id}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Product By ID",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/products/{{product_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "products", "{{product_id}}"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"product\": {\n    \"id\": \"{{product_id}}\",\n    \"name\": \"The Wanderer\",\n    \"title\": \"The Wanderer\",\n    \"author\": \"S. Harper\",\n    \"description\": \"A modern adventure novel\",\n    \"price\": 19.99,\n    \"category\": \"Fiction\",\n    \"stock\": 100,\n    \"image\": \"https://example.com/book.jpg\",\n    \"rating\": 4.6\n  },\n  \"message\": \"Product fetched successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Name\",\n  \"title\": \"Updated Name\",\n  \"author\": \"S. Harper\",\n  \"category\": \"Fiction\",\n  \"price\": 24.99,\n  \"stock\": 150,\n  \"image\": \"https://example.com/book-new.jpg\",\n  \"rating\": 4.8\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products/{{product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "{{product_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/products/{{product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "{{product_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Bulk Insert Products",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"name\": \"The Wanderer\",\n    \"title\": \"The Wanderer\",\n    \"author\": \"S. Harper\",\n    \"description\": \"A modern adventure novel\",\n    \"price\": 19.99,\n    \"category\": \"Fiction\",\n    \"categoryId\": \"{{category_id}}\",\n    \"stock\": 50,\n    \"image\": \"https://example.com/book.jpg\",\n    \"rating\": 4.6\n  },\n  {\n    \"name\": \"Learning JS\",\n    \"title\": \"Learning JS\",\n    \"author\": \"K. Patel\",\n    \"description\": \"Beginner friendly guide\",\n    \"price\": 29.99,\n    \"category\": \"Programming\",\n    \"categoryId\": \"{{category_id}}\",\n    \"stock\": 100,\n    \"image\": \"https://example.com/js-book.jpg\",\n    \"rating\": 4.2\n  }\n]"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products/bulk-insert",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "bulk-insert"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Electronics\",\n  \"description\": \"Electronics Category\",\n  \"image\": \"image_url\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categories/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories", ""]
+            }
+          }
+        },
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/categories/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Featured Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/categories/featured",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories", "featured"]
+            }
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Category\",\n  \"description\": \"Updated Description\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categories/{{category_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories", "{{category_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/categories/{{category_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories", "{{category_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Bulk Insert Categories",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"name\": \"Category 1\",\n    \"description\": \"Description 1\"\n  },\n  {\n    \"name\": \"Category 2\",\n    \"description\": \"Description 2\"\n  }\n]"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categories/bulk-insert",
+              "host": ["{{base_url}}"],
+              "path": ["api", "categories", "bulk-insert"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"productId\": \"{{product_id}}\",\n      \"quantity\": 2,\n      \"price\": 19.99\n    }\n  ],\n  \"shippingAddressId\": \"{{address_id}}\",\n  \"billingAddressId\": \"{{address_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", ""]
+            }
+          },
+          "response": [
+            {
+              "name": "Create Order",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"items\": [\n    {\n      \"productId\": \"{{product_id}}\",\n      \"quantity\": 2,\n      \"price\": 19.99\n    }\n  ],\n  \"shippingAddressId\": \"{{address_id}}\",\n  \"billingAddressId\": \"{{address_id}}\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/orders/",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "orders", ""]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"order\": {\n    \"id\": \"{{order_id}}\",\n    \"items\": [\n      {\n        \"id\": \"{{product_id}}\",\n        \"title\": \"The Wanderer\",\n        \"author\": \"S. Harper\",\n        \"image\": \"https://example.com/book.jpg\",\n        \"price\": 19.99,\n        \"quantity\": 2\n      }\n    ],\n    \"total\": 39.98,\n    \"date\": \"2026-02-25T10:00:00.000Z\",\n    \"status\": \"pending\"\n  },\n  \"message\": \"Order placed successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get My Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/orders/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "{{user_id}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "Get My Orders",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/orders/{{user_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "orders", "{{user_id}}"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"orders\": {\n    \"data\": [\n      {\n        \"id\": \"{{order_id}}\",\n        \"items\": [\n          {\n            \"id\": \"{{product_id}}\",\n            \"title\": \"The Wanderer\",\n            \"author\": \"S. Harper\",\n            \"image\": \"https://example.com/book.jpg\",\n            \"price\": 19.99,\n            \"quantity\": 2\n          }\n        ],\n        \"total\": 39.98,\n        \"date\": \"2026-02-25T10:00:00.000Z\",\n        \"status\": \"pending\"\n      }\n    ],\n    \"pagination\": {\n      \"total\": 1,\n      \"page\": 1,\n      \"limit\": 10,\n      \"totalPages\": 1\n    }\n  },\n  \"message\": \"Orders fetched successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get All Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/orders/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Order Details",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"productId\": \"{{product_id}}\",\n      \"quantity\": 3\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders/{{order_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "{{order_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Order Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"shipped\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/orders/{{order_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "orders", "{{order_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        {
+          "name": "Add To Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{product_id}}\",\n  \"quantity\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/cart/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "cart", ""]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Cart",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/cart/",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "cart", ""]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"cart\": [\n    {\n      \"id\": \"{{cart_item_id}}\",\n      \"productId\": \"{{product_id}}\",\n      \"quantity\": 2,\n      \"price\": 19.99,\n      \"title\": \"The Wanderer\",\n      \"author\": \"S. Harper\",\n      \"image\": \"https://example.com/book.jpg\",\n      \"product\": {\n        \"id\": \"{{product_id}}\",\n        \"name\": \"The Wanderer\",\n        \"title\": \"The Wanderer\",\n        \"author\": \"S. Harper\",\n        \"description\": \"A modern adventure novel\",\n        \"price\": 19.99,\n        \"category\": \"Fiction\",\n        \"stock\": 100,\n        \"image\": \"https://example.com/book.jpg\",\n        \"rating\": 4.6\n      }\n    }\n  ],\n  \"message\": \"Cart fetched successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cart/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "cart", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Cart Item",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 5\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/cart/{{cart_item_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "cart", "{{cart_item_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Cart Item",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cart/{{cart_item_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "cart", "{{cart_item_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Clear Cart",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cart/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "cart", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        {
+          "name": "Post Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": \"{{product_id}}\",\n  \"rating\": 5,\n  \"comment\": \"Great product!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/reviews/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reviews", ""]
+            }
+          }
+        },
+        {
+          "name": "Get Product Reviews",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reviews/{{product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reviews", "{{product_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Review",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 4,\n  \"comment\": \"Updated comment\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/reviews/{{review_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reviews", "{{review_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Review",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reviews/{{review_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reviews", "{{review_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Bulk Insert Reviews",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"productId\": \"{{product_id}}\",\n    \"rating\": 5,\n    \"comment\": \"Excellent!\"\n  },\n  {\n    \"productId\": \"{{product_id}}\",\n    \"rating\": 4,\n    \"comment\": \"Good\"\n  }\n]"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/reviews/bulk",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reviews", "bulk"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Address",
+      "item": [
+        {
+          "name": "Create Address",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"street\": \"123 Main St\",\n  \"city\": \"New York\",\n  \"state\": \"NY\",\n  \"zipCode\": \"10001\",\n  \"country\": \"USA\",\n  \"isDefault\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/address/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "address", ""]
+            }
+          }
+        },
+        {
+          "name": "Get All Addresses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/address/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "address", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Address",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"street\": \"456 New St\",\n  \"city\": \"Boston\",\n  \"state\": \"MA\",\n  \"zipCode\": \"02101\",\n  \"country\": \"USA\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/address/{{address_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "address", "{{address_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Address",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/address/{{address_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "address", "{{address_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Banner",
+          "item": [
+            {
+              "name": "Create Banner",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Banner Title\",\n  \"image\": \"image_url\",\n  \"link\": \"https://example.com\",\n  \"isActive\": true\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/ecommercedashboard/banner",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ecommercedashboard", "banner"]
+                }
+              }
+            },
+            {
+              "name": "Get All Banners",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/ecommercedashboard/banner",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ecommercedashboard", "banner"]
+                }
+              }
+            },
+            {
+              "name": "Update Banner",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Updated Banner\",\n  \"isActive\": false\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/ecommercedashboard/banner/{{banner_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": [
+                    "api",
+                    "ecommercedashboard",
+                    "banner",
+                    "{{banner_id}}"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Delete Banner",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/ecommercedashboard/banner/{{banner_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": [
+                    "api",
+                    "ecommercedashboard",
+                    "banner",
+                    "{{banner_id}}"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Videos",
+          "item": [
+            {
+              "name": "Get Videos",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/ecommercedashboard/videos",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ecommercedashboard", "videos"]
+                }
+              }
+            },
+            {
+              "name": "Create Video",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Video Title\",\n  \"url\": \"https://youtube.com/video\",\n  \"description\": \"Video Description\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/ecommercedashboard/videos",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ecommercedashboard", "videos"]
+                }
+              }
+            },
+            {
+              "name": "Update Video",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Updated Title\",\n  \"description\": \"Updated Description\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/ecommercedashboard/videos/{{video_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": [
+                    "api",
+                    "ecommercedashboard",
+                    "videos",
+                    "{{video_id}}"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Delete Video",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/ecommercedashboard/videos/{{video_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": [
+                    "api",
+                    "ecommercedashboard",
+                    "videos",
+                    "{{video_id}}"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "FAQ",
+          "item": [
+            {
+              "name": "Get FAQs",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/ecommercedashboard/faq",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ecommercedashboard", "faq"]
+                }
+              }
+            },
+            {
+              "name": "Create FAQ",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"question\": \"What is the return policy?\",\n  \"answer\": \"30-day return policy\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/ecommercedashboard/faq",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ecommercedashboard", "faq"]
+                }
+              }
+            },
+            {
+              "name": "Delete FAQ",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/ecommercedashboard/faq/{{faq_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ecommercedashboard", "faq", "{{faq_id}}"]
+                }
+              }
+            },
+            {
+              "name": "Bulk Insert FAQs",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\n  {\n    \"question\": \"How long is shipping?\",\n    \"answer\": \"5-7 business days\"\n  },\n  {\n    \"question\": \"Do you ship internationally?\",\n    \"answer\": \"Yes, to over 100 countries\"\n  }\n]"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/ecommercedashboard/faq/bulk-insert",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ecommercedashboard", "faq", "bulk-insert"]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Contact Us",
+          "item": [
+            {
+              "name": "Get Contact Info",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/ecommercedashboard/contactusinfo",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ecommercedashboard", "contactusinfo"]
+                }
+              }
+            },
+            {
+              "name": "Create/Update Contact Info",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"contact@example.com\",\n  \"phone\": \"1-800-123-4567\",\n  \"address\": \"123 Main St, City, State 12345\",\n  \"hours\": \"9AM - 5PM EST\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/ecommercedashboard/contactusinfo",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "ecommercedashboard", "contactusinfo"]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "product_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "category_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "order_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "address_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "cart_item_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "review_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "banner_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "video_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "faq_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

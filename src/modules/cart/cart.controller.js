@@ -1,8 +1,42 @@
 import CartModel from "./cart.model.js";
 import { Messages } from "../../config/messages.js";
 import UserModel from "../auth/user.model.js";
+import ProductModel from "../products/product.model.js";
 
 class CartController {
+  toApiCartItem(cartItem, product) {
+    if (!cartItem) return null;
+    const title =
+      cartItem.title ||
+      cartItem.itemname ||
+      product?.title ||
+      product?.name ||
+      "";
+    const author = cartItem.author || product?.author || "";
+    const image =
+      cartItem.image ||
+      cartItem.thumbnail ||
+      product?.image ||
+      product?.imageurl ||
+      "";
+
+    const payload = {
+      id: (cartItem._id || cartItem.id || "").toString(),
+      productId: (cartItem.productId || "").toString(),
+      quantity: Number(cartItem.quantity || 0),
+      price: Number(cartItem.price || 0),
+      title,
+      author,
+      image,
+    };
+
+    if (product) {
+      payload.product = ProductModel.toApiProduct(product);
+    }
+
+    return payload;
+  }
+
   /* ===========================
      ✅ ADD TO CART
   ============================ */
@@ -17,12 +51,19 @@ class CartController {
           .status(400)
           .json({ message: "Cart count can never be negative " });
       }
+      const product = await ProductModel.getProductById(req.body.productId);
+      if (!product) {
+        return res.status(404).json({ message: "Product not found" });
+      }
       const data = {
         userId: req.user.id,
         productId: req.body.productId,
         quantity: req.body.quantity || 1,
-        itemname: req.body.itemname,
-        price: req.body.price,
+        title: req.body.title || product.title || product.name,
+        author: req.body.author || product.author,
+        image: req.body.image || product.image || product.imageurl,
+        itemname: req.body.itemname || product.name,
+        price: req.body.price || product.price,
       };
 
       const cartItem = await CartModel.addToCart(data);
@@ -32,7 +73,7 @@ class CartController {
       });
 
       res.json({
-        cartItem,
+        cartItem: this.toApiCartItem(cartItem, product),
         message: Messages.CART.ITEM_ADDED,
       });
     } catch (error) {
@@ -50,8 +91,21 @@ class CartController {
     try {
       const cart = await CartModel.getCartByUserId(req.user.id);
 
+      const productIds = cart.map((item) => item.productId).filter(Boolean);
+      const products = await ProductModel.getProductsByIds(productIds);
+      const productMap = new Map(
+        products.map((item) => [(item._id || item.id).toString(), item])
+      );
+
+      const normalized = cart.map((item) =>
+        this.toApiCartItem(
+          item,
+          productMap.get((item.productId || "").toString())
+        )
+      );
+
       res.json({
-        cart,
+        cart: normalized,
         message: Messages.CART.FETCH_SUCCESS,
       });
     } catch (error) {
@@ -76,9 +130,10 @@ class CartController {
       }
 
       const updated = await CartModel.updateCartItem(id, quantity);
+      const product = await ProductModel.getProductById(updated?.productId);
 
       res.json({
-        updated,
+        updated: this.toApiCartItem(updated, product),
         message: Messages.CART.UPDATED,
       });
     } catch (error) {

@@ -21,8 +21,11 @@ class CartModel {
             ref: "Product",
             required: true,
           },
+          title: { type: String },
+          author: { type: String },
+          image: { type: String },
           thumbnail: String,
-          itemname: { type: String, required: true },
+          itemname: { type: String },
           quantity: {
             type: Number,
             default: 1,
@@ -41,7 +44,7 @@ class CartModel {
 
   /* -------------------- SHARED SELECT -------------------- */
   static get CART_FIELDS() {
-    return "_id userId productId thumbnail itemname quantity price";
+    return "_id userId productId title author image thumbnail itemname quantity price";
   }
 
   /* -------------------- ADD TO CART -------------------- */
@@ -72,6 +75,9 @@ class CartModel {
         _id: doc._id,
         userId: doc.userId,
         productId: doc.productId,
+        title: doc.title,
+        author: doc.author,
+        image: doc.image,
         thumbnail: doc.thumbnail,
         itemname: doc.itemname,
         quantity: doc.quantity,

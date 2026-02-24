@@ -5,7 +5,10 @@ class UserController {
   async getOwnDetails(req, res) {
     try {
       const user = await UserModel.findById(req.user.id);
-      res.json({ user, message: Messages.USER.PROFILE_FETCH_SUCCESS });
+      res.json({
+        user: UserModel.toApiUser(user),
+        message: Messages.USER.PROFILE_FETCH_SUCCESS,
+      });
     } catch (error) {
       res.status(500).json({ error });
     }
@@ -14,7 +17,10 @@ class UserController {
   async getUserDetailsById(req, res) {
     try {
       const user = await UserModel.findById(req.body.id);
-      res.json({ user, message: Messages.USER.PROFILE_FETCH_SUCCESS });
+      res.json({
+        user: UserModel.toApiUser(user),
+        message: Messages.USER.PROFILE_FETCH_SUCCESS,
+      });
     } catch (error) {
       res.status(500).json({ error });
     }
@@ -29,7 +35,13 @@ class UserController {
         sortBy,
         sortOrder,
       });
-      res.json(users);
+      const normalized = {
+        ...users,
+        data: Array.isArray(users.data)
+          ? users.data.map((item) => UserModel.toApiUser(item))
+          : users.data,
+      };
+      res.json(normalized);
     } catch (error) {
       res.status(500).json({ error });
     }
@@ -48,7 +60,10 @@ class UserController {
       );
       res
         .status(200)
-        .json({ updatedUser, message: Messages.USER.PROFILE_UPDATE_SUCCESS });
+        .json({
+          updatedUser: UserModel.toApiUser(updatedUser),
+          message: Messages.USER.PROFILE_UPDATE_SUCCESS,
+        });
     } catch (error) {
       res.status(500).json({ error });
     }
@@ -64,7 +79,10 @@ class UserController {
       const updateSelf = await UserModel.updateUser(req.user.id, req.body);
       res
         .status(200)
-        .json({ updateSelf, message: Messages.USER.PROFILE_UPDATE_SUCCESS });
+        .json({
+          updateSelf: UserModel.toApiUser(updateSelf),
+          message: Messages.USER.PROFILE_UPDATE_SUCCESS,
+        });
     } catch (error) {
       res.status(500).json({ error });
     }

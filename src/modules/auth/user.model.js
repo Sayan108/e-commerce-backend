@@ -17,6 +17,10 @@ class UserModel {
       const userSchema = new mongoose.Schema(
         {
           name: { type: String, trim: true },
+          avatar: { type: String },
+          level: { type: String, default: "Bronze" },
+          points: { type: Number, default: 0 },
+          nextLevel: { type: Number, default: 100 },
           email: {
             type: String,
             unique: true,
@@ -48,13 +52,23 @@ class UserModel {
       PUBLIC FIELDS ONLY
 =========================== */
   static get USER_PUBLIC_FIELDS() {
-    return "_id name email role phone cartItemCount profilePicture createdAt";
+    return "_id name email role phone cartItemCount profilePicture avatar level points nextLevel createdAt";
   }
 
   /* ===========================
       CREATE USER
   ============================ */
-  static async createUser({ email, password, role = Roles.CUSTOMER }) {
+  static async createUser({
+    email,
+    password,
+    role = Roles.CUSTOMER,
+    name,
+    phone,
+    avatar,
+    level,
+    points,
+    nextLevel,
+  }) {
     const hash = await bcrypt.hash(password, 10);
 
     if (cfg.db.type === dbs.MONGODB) {
@@ -62,6 +76,12 @@ class UserModel {
         email: email.toLowerCase(),
         password: hash,
         role,
+        name,
+        phone,
+        avatar,
+        level,
+        points,
+        nextLevel,
       });
 
       return UserM.findById(user._id).select(this.USER_PUBLIC_FIELDS).lean();
@@ -112,7 +132,15 @@ class UserModel {
         .lean();
     }
 
-    await knex("users").where({ id }).update(changes);
+    const sqlChanges = {
+      name: changes.name,
+      email: changes.email,
+      role: changes.role,
+      phone: changes.phone,
+      cartItemCount: changes.cartItemCount,
+      profilePicture: changes.profilePicture,
+    };
+    await knex("users").where({ id }).update(sqlChanges);
     return knex("users").where({ id }).first();
   }
 
@@ -185,6 +213,25 @@ class UserModel {
         totalPages: Math.ceil(count.count / limit),
       },
     };
+  }
+
+  static toApiUser(user) {
+    if (!user) return null;
+    const joinedDate = user.joinedDate || user.createdAt;
+    const payload = {
+      id: (user._id || user.id || "").toString(),
+      name: user.name || "",
+      email: user.email || "",
+      avatar: user.avatar || user.profilePicture || "",
+      level: user.level || "Bronze",
+      points: typeof user.points === "number" ? user.points : 0,
+      nextLevel: typeof user.nextLevel === "number" ? user.nextLevel : 100,
+      joinedDate: joinedDate ? new Date(joinedDate).toISOString() : "",
+    };
+
+    if (user.phone) payload.phone = user.phone;
+
+    return payload;
   }
 }
 
